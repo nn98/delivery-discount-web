@@ -11,7 +11,7 @@ import {
   enablePush,
   currentSubscription,
   pushAvailability,
-  startSubscriptionSync,
+  syncPushSubscription,
 } from './pushNotifications.js'
 import { createPushSyncRetry } from './pushSyncRetry.js'
 
@@ -176,12 +176,14 @@ export default function PushNotificationSetting({ toggleSlot }) {
         setEnabled(Boolean(subscription))
         storePushEnabled(Boolean(subscription))
         if (!initialize) return
-        startSubscriptionSync({
+        if (!subscription) {
+          return
+        }
+        syncRetryRef.current?.start(() => syncPushSubscription({
           subscription,
-          retry: syncRetryRef.current,
           visitorId,
           analyticsEnabled: !optedOut(),
-        })
+        }))
       })
       .catch(() => { if (active) setFailed(true) })
 

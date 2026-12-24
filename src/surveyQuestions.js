@@ -84,3 +84,6 @@ export const SECTIONS = [
     ],
   },
 ]
+
+/** 첫 섹션. 서버가 검증하는 토큰이 여기서 나온다. */
+export const PRIMARY = SECTIONS.find((s) => s.primary) ?? SECTIONS[0]
